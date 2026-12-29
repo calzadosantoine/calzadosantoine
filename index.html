@@ -1320,7 +1320,7 @@ main { display: flex; flex: 1; flex-direction: column; }
             <li><a href="mailto:info@calzadosantoine.com">info@calzadosantoine.com</a></li>
         </ul>
     </div>
-    <p class="wrap footer-bottom">© 2026 Calzados Antoine. Todos los derechos reservados.</p>
+    <p class="wrap footer-bottom">© 2026 Calzados Antoine. Todos los derechos reservados. <span id="aviso-analitica" hidden>Usamos Google Analytics para medir las visitas.</span></p>
 </footer>
 
 <!-- Pedido por WhatsApp (ver js/pedido.js) -->
@@ -1843,6 +1843,32 @@ document.getElementById('seccion-destacados').hidden = destacados.length === 0;
 filtros.hidden = false;
 mostrar();
 
+// Google Analytics. Pegar entre las comillas el ID de medición, que empieza con "G-".
+// Si queda vacío, no se carga nada de Google.
+const ID_ANALYTICS = 'G-Z1FNRFC60Y';
+
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+
+// Registra una acción. Nunca pasar datos del cliente (nombre, dirección, comentario).
+function medir(accion, detalle = {}) {
+    if (ID_ANALYTICS) gtag('event', accion, detalle);
+}
+
+if (ID_ANALYTICS) {
+    const codigo = document.createElement('script');
+    codigo.async = true;
+    codigo.src = `https://www.googletagmanager.com/gtag/js?id=${ID_ANALYTICS}`;
+    document.head.append(codigo);
+    gtag('js', new Date());
+    gtag('config', ID_ANALYTICS, { allow_google_signals: false });
+    document.getElementById('aviso-analitica').hidden = false;
+}
+
+document.addEventListener('click', (event) => {
+    if (event.target.closest('a[href^="https://wa.me/"]')) medir('consulta_whatsapp');
+});
+
 // Pedido: junta los pares elegidos y los datos del cliente en un mensaje de WhatsApp.
 // La web no guarda los datos personales: solo se escriben en el mensaje.
 const WHATSAPP = '5492923644753';
@@ -1917,9 +1943,16 @@ function abrirPedido() {
     ventanaPedido.scrollTop = 0;
 }
 
+// Datos del calzado para Google Analytics, sin nada del cliente.
+function itemAnalitica(id, talle) {
+    const articulo = PRODUCTOS.find((p) => p.id === id);
+    return { item_id: id, item_name: nombrar(articulo), item_brand: articulo.marca, item_variant: `Talle ${talle}`, quantity: 1 };
+}
+
 // La llama el botón "Pedir" de cada tarjeta.
 function agregarAlPedido(articulo, talle) {
     pedido.push({ id: articulo.id, talle });
+    medir('add_to_cart', { items: [itemAnalitica(articulo.id, talle)] });
     abrirPedido();
 }
 
@@ -1958,6 +1991,7 @@ formPedido.addEventListener('submit', (event) => {
     event.preventDefault();
     const direccion = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(armarMensaje())}`;
     if (!window.open(direccion, '_blank')) location.href = direccion; // si el navegador frena la ventana nueva
+    medir('pedido_whatsapp', { pares: pedido.length, items: pedido.map(({ id, talle }) => itemAnalitica(id, talle)) });
     avisoPedido.hidden = false;
     avisoPedido.scrollIntoView({ block: 'nearest' });
 });
@@ -2015,6 +2049,7 @@ function abrirVisor(galeria, foto) {
     visorFotos = [...galeria.querySelectorAll('.product-photo')];
     visor.showModal();
     mostrarEnVisor(Math.max(0, visorFotos.indexOf(foto)));
+    medir('ampliar_foto', { modelo: document.getElementById('visor-texto').textContent });
 }
 
 document.addEventListener('click', (event) => {
@@ -2144,6 +2179,7 @@ function abrirSeccion(conClic) {
     paginaActual = pagina ? pagina.dataset.pagina : 'inicio';
     paginas.forEach((seccion) => { seccion.hidden = seccion.dataset.pagina !== paginaActual; });
     marcarMenu();
+    medir('ver_seccion', { seccion: id });
 
     const titulo = pagina?.querySelector('h1, h2');
     if (titulo && !primeraVez) {
