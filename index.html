@@ -1586,8 +1586,32 @@ filtros.addEventListener('input', marcarMenu);
 limpiar.addEventListener('click', marcarMenu);
 
 abrirSeccion(true);
+
+// Si una foto no está en su carpeta, la busca en otros lugares del repositorio:
+// img/productos/foto.jpg, productos/foto.jpg, img/foto.jpg y foto.jpg.
+// Si no aparece, se quita para que no quede una imagen rota.
+function buscarFoto(imagen) {
+    const ruta = imagen.dataset.ruta || imagen.getAttribute('src');
+    if (!ruta.startsWith('img/')) return;
+    const archivo = ruta.split('/').pop();
+    const lugares = [...new Set([ruta, ruta.replace('img/', ''), `img/${archivo}`, archivo])];
+    const intento = Number(imagen.dataset.intento || 0) + 1;
+    imagen.dataset.ruta = ruta;
+    imagen.dataset.intento = intento;
+    if (intento < lugares.length) imagen.src = lugares[intento];
+    else if (imagen.matches('.product-photo')) imagen.remove();
+    else imagen.style.visibility = 'hidden';
+}
+
+document.addEventListener('error', (event) => {
+    if (event.target instanceof HTMLImageElement) buscarFoto(event.target);
+}, true);
+
+// Las que ya habían fallado antes de llegar a esta línea.
+document.querySelectorAll('img').forEach((imagen) => {
+    if (imagen.complete && imagen.naturalWidth === 0 && imagen.getAttribute('src')) buscarFoto(imagen);
+});
 </script>
 
 </body>
 </html>
-
