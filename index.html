@@ -494,6 +494,7 @@ main { display: flex; flex: 1; flex-direction: column; }
 }
 
 .product-strip::-webkit-scrollbar { display: none; }
+.product-strip:focus-visible { outline-offset: -4px; }
 .product-strip .product-photo { flex: none; scroll-snap-align: start; scroll-snap-stop: always; }
 
 .gallery-arrow {
@@ -521,17 +522,6 @@ main { display: flex; flex: 1; flex-direction: column; }
     background: rgb(251 247 238 / 0.85);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
-}
-
-.gallery-zoom {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 44px;
-    height: 44px;
-    border: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%2343362A' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='22' cy='22' r='14' fill='%23FBF7EE' fill-opacity='.9' stroke='none'/%3E%3Ccircle cx='21' cy='21' r='5.5'/%3E%3Cpath d='m25 25 4 4M21 18.8v4.4M18.8 21h4.4'/%3E%3C/svg%3E") center / 44px no-repeat;
-    cursor: zoom-in;
 }
 
 /* Con una sola foto no hacen falta las flechas */
@@ -1622,7 +1612,10 @@ const VISTAS = { par: 'el par', arriba: 'visto desde arriba', atras: 'visto desd
 function crearGaleria(articulo) {
     const galeria = crear('div', 'product-gallery');
     const tira = crear('div', 'product-strip');
-    tira.tabIndex = -1;
+    // Con el teclado se llega a la tira y Enter amplía la foto (ver zoom.js).
+    tira.tabIndex = 0;
+    tira.setAttribute('role', 'group');
+    tira.setAttribute('aria-label', `Fotos de ${articulo.nombre || articulo.tipo} ${articulo.color}. Enter para ampliar`);
     tira.append(crearFoto(articulo), ...(articulo.vistas || []).map((vista) => {
         const foto = crearFoto(articulo);
         foto.src = foto.getAttribute('src').replace('.jpg', `-${vista}.jpg`);
@@ -1647,10 +1640,7 @@ function crearGaleria(articulo) {
     tira.addEventListener('scroll', contar, { passive: true });
     new MutationObserver(contar).observe(tira, { childList: true }); // si falta una foto, main.js la quita
     contar();
-    const ampliar = crear('button', 'gallery-zoom'); // lo atiende zoom.js
-    ampliar.type = 'button';
-    ampliar.setAttribute('aria-label', `Ampliar foto de ${articulo.nombre || articulo.tipo} ${articulo.color}`);
-    galeria.append(tira, ...flechas, cuenta, ampliar);
+    galeria.append(tira, ...flechas, cuenta);
     return galeria;
 }
 
@@ -2053,13 +2043,14 @@ function abrirVisor(galeria, foto) {
 
 document.addEventListener('click', (event) => {
     const galeria = event.target.closest('.product-gallery');
-    if (!galeria) return;
-    if (event.target.matches('.product-photo')) {
-        abrirVisor(galeria, event.target);
-    } else if (event.target.closest('.gallery-zoom')) {
-        const tira = galeria.querySelector('.product-strip');
-        abrirVisor(galeria, tira.children[Math.round(tira.scrollLeft / tira.clientWidth)]);
-    }
+    if (galeria && event.target.matches('.product-photo')) abrirVisor(galeria, event.target);
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || !event.target.matches('.product-strip')) return;
+    const tira = event.target;
+    event.preventDefault(); // que el mismo Enter no active un botón del visor
+    abrirVisor(tira.parentElement, tira.children[Math.round(tira.scrollLeft / tira.clientWidth)]);
 });
 
 visorFoto.addEventListener('click', (event) => {
