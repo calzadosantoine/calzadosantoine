@@ -959,6 +959,7 @@ main { display: flex; flex: 1; flex-direction: column; }
     .product-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .product-info { padding: 16px 14px; }
     .product-info h3 { font-size: 1.25rem; }
+    .product-order { padding: 14px 4px; font-size: 0.85rem; }
 
     .steps { grid-template-columns: 1fr; gap: 30px; margin-top: 32px; }
 
@@ -1015,7 +1016,7 @@ main { display: flex; flex: 1; flex-direction: column; }
             <a href="#nosotros">Nosotros</a>
             <a href="https://wa.me/5492923644753" class="btn btn-primary btn-small">WhatsApp</a>
         </nav>
-        <button type="button" class="header-order" id="abrir-pedido" aria-haspopup="dialog" aria-label="Tu pedido">
+        <button type="button" class="header-order" id="abrir-pedido" aria-haspopup="dialog" aria-label="Tu carrito">
             <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5" stroke-linecap="round"/></svg>
             <span id="pedido-cantidad" hidden></span>
         </button>
@@ -1172,11 +1173,11 @@ main { display: flex; flex: 1; flex-direction: column; }
             <ol class="steps">
                 <li>
                     <h3>Elegí modelo y talle</h3>
-                    <p>Marcá tu talle y tocá "Pedir". Si tenés dudas, mirá antes la guía de talles.</p>
+                    <p>Marcá tu talle y tocá "Agregar al carrito". Si tenés dudas, mirá antes la guía de talles.</p>
                 </li>
                 <li>
                     <h3>Sumá otros pares</h3>
-                    <p>Podés seguir eligiendo. Tu pedido queda guardado en la bolsa, arriba de la página.</p>
+                    <p>Podés seguir eligiendo. Tu carrito queda guardado en la bolsa, arriba de la página.</p>
                 </li>
                 <li>
                     <h3>Completá tus datos</h3>
@@ -1324,12 +1325,12 @@ main { display: flex; flex: 1; flex-direction: column; }
 <dialog class="order" id="pedido" aria-labelledby="pedido-titulo">
     <div class="order-inner">
         <div class="order-head">
-            <h2 id="pedido-titulo" tabindex="-1" autofocus>Tu pedido</h2>
+            <h2 id="pedido-titulo" tabindex="-1" autofocus>Tu carrito</h2>
             <button type="button" class="order-close" data-cerrar aria-label="Cerrar">&times;</button>
         </div>
         <ul class="order-items" id="pedido-lista"></ul>
         <div id="pedido-vacio">
-            <p>Todavía no elegiste ningún par. Marcá tu talle en un modelo y tocá "Pedir".</p>
+            <p>Todavía no elegiste ningún par. Marcá tu talle en un modelo y tocá "Agregar al carrito".</p>
         </div>
         <form class="order-form" id="form-pedido">
             <label>Nombre y apellido
@@ -1360,7 +1361,7 @@ main { display: flex; flex: 1; flex-direction: column; }
             <p class="order-note">Te confirmamos disponibilidad y precio por WhatsApp. Tus datos solo van en ese mensaje, la web no los guarda.</p>
             <div class="order-done" id="pedido-aviso" role="status" hidden>
                 <p>Se abrió WhatsApp con tu pedido escrito. Tocá enviar para que nos llegue.</p>
-                <button type="button" class="text-link" id="vaciar-pedido">Ya lo envié, vaciar pedido</button>
+                <button type="button" class="text-link" id="vaciar-pedido">Ya lo envié, vaciar carrito</button>
             </div>
             <button type="button" class="text-link" data-cerrar>Seguir eligiendo</button>
         </form>
@@ -1402,10 +1403,10 @@ const PRODUCTOS = [
     { id: '58-1601-arena', nombre: 'Casily', color: 'Arena', tipo: 'Sandalia', categoria: 'Sandalias', genero: 'Mujer', marca: 'Cavatini', codigo: '58-1601', talles: [38], agotados: [37, 39], foto: '58-1601-arena.jpg', vistas: ['lado', 'angulo'] },
     { id: '58-1526-chocolate', nombre: 'Cedar', color: 'Chocolate', tipo: 'Sandalia', categoria: 'Sandalias', genero: 'Mujer', marca: 'Cavatini', codigo: '58-1526', talles: [37, 38, 40], agotados: [39], foto: '58-1526-chocolate.jpg', vistas: ['lado', 'angulo'] },
     { id: '39-1314-45-001-combinado-negro', nombre: 'Brendi', color: 'Combinado negro', tipo: 'Zapatilla', categoria: 'Zapatillas', genero: 'Mujer', marca: 'Cavatini', codigo: '39-1314 45 001', talles: [39, 40], agotados: [45], foto: '' },
-    { id: '70-3550-negro', nombre: 'Flor', color: 'Negro', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3550', talles: [44], agotados: [], foto: '' },
-    { id: '70-3551-negro', nombre: 'Flor', color: 'Negro', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3551', talles: [43], agotados: [], foto: '' },
-    { id: '70-5002-rojo', nombre: 'Flor combinado', color: 'Rojo', tipo: 'Zapatilla de cuero', categoria: 'Zapatillas', genero: 'Hombre', marca: 'Cavatini', codigo: '70-5002', talles: [40], agotados: [], foto: '' },
-    { id: '70-3811-chocolate', nombre: 'Flor', color: 'Chocolate', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3811', talles: [44], agotados: [], foto: '' },
+    { id: '70-3550-negro', nombre: 'Flor', color: 'Negro', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3550', talles: [44], agotados: [], foto: '70-3550-negro.jpg', vistas: ['lado', 'angulo'] },
+    { id: '70-3551-negro', nombre: 'Flor', color: 'Negro', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3551', talles: [43], agotados: [], foto: '70-3551-negro.jpg', vistas: ['lado'] },
+    { id: '70-5002-rojo', nombre: 'Flor combinado', color: 'Rojo', tipo: 'Zapatilla de cuero', categoria: 'Zapatillas', genero: 'Hombre', marca: 'Cavatini', codigo: '70-5002', talles: [40], agotados: [], foto: '70-5002-rojo.jpg', vistas: ['lado', 'angulo'] },
+    { id: '70-3811-chocolate', nombre: 'Flor', color: 'Chocolate', tipo: 'Zapato de cuero', categoria: 'Zapatos', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3811', talles: [44], agotados: [], foto: '70-3811-chocolate.jpg', vistas: ['lado', 'angulo'] },
     { id: '70-3980-antilope', nombre: 'Flor', color: 'Antílope', tipo: 'Mocasín', categoria: 'Mocasines', genero: 'Hombre', marca: 'Cavatini', codigo: '70-3980', talles: [], agotados: [], foto: '' },
     { id: '801-negro', nombre: 'Superconfort', color: 'Negro', tipo: 'Mocasín', categoria: 'Mocasines', genero: 'Hombre', marca: 'Febo', codigo: '801', talles: [41, 44, 45], agotados: [], foto: '' },
     { id: '314-negro', nombre: 'Vestir', color: 'Negro', tipo: 'Mocasín acordonado', categoria: 'Mocasines', genero: 'Hombre', marca: 'Febo', codigo: '314', talles: [43, 44], agotados: [], foto: '' },
@@ -1524,39 +1525,40 @@ const PRODUCTOS = [
     { id: '42-3657-negro', nombre: '', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3657', talles: [40], agotados: [], foto: '' },
     { id: '42-3667-ostra', nombre: '', color: 'Ostra', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3667', talles: [37], agotados: [], foto: '' },
     { id: '42-3650-negro', nombre: '', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3650', talles: [36], agotados: [], foto: '' },
-    { id: '42-3023-negro', nombre: '', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3023', talles: [37], agotados: [], foto: '' },
-    { id: '42-1979-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1979', talles: [37], agotados: [], foto: '' },
-    { id: '52-1984-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1984', talles: [36], agotados: [], foto: '' },
-    { id: '42-3556-negro', nombre: '', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3556', talles: [37, 40], agotados: [], foto: '' },
+    { id: '42-3023-negro', nombre: 'Flor graneado', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3023', talles: [37], agotados: [], foto: '42-3023-negro.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-1979-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1979', talles: [37], agotados: [], foto: '42-1979-chocolate.jpg', vistas: ['lado'] },
+    { id: '52-1984-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1984', talles: [36], agotados: [], foto: '52-1984-vison.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-3556-negro', nombre: '', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3556', talles: [37, 40], agotados: [], foto: '42-3556-negro.jpg', vistas: ['lado', 'angulo'] },
     { id: '42-4613-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4613', talles: [35, 36, 37, 38, 39], agotados: [], foto: '' },
     { id: '42-4612-antilope', nombre: 'Pia', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4612', talles: [38, 39, 40], agotados: [], foto: '' },
-    { id: '42-4612-negro', nombre: 'Pia', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4612', talles: [37, 38, 39, 40], agotados: [], foto: '' },
-    { id: '40-1277-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '40-1277', talles: [40], agotados: [], foto: '' },
+    { id: '42-4612-negro', nombre: 'Pia', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4612', talles: [37, 38, 39, 40], agotados: [], foto: '42-4612-negro.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-4612-negro-buf', nombre: 'Buf', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4612', talles: [37], agotados: [], foto: '42-4612-negro-buf.jpg', vistas: ['lado', 'angulo'] },
+    { id: '40-1277-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '40-1277', talles: [40], agotados: [], foto: '40-1277-vison.jpg', vistas: ['lado', 'angulo'] },
     { id: '42-1414-vison', nombre: 'Hadin', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1414', talles: [36, 37, 38, 39, 40], agotados: [], foto: '42-1414-vison.jpg' },
     { id: '42-1414-caramelo', nombre: 'Hadin', color: 'Caramelo', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1414', talles: [36, 37, 38, 39], agotados: [], foto: '42-1414-caramelo.jpg' },
-    { id: '42-4343-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4343', talles: [39], agotados: [], foto: '' },
+    { id: '42-4343-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4343', talles: [39], agotados: [], foto: '42-4343-antilope.jpg', vistas: ['lado', 'angulo'] },
     { id: '42-2552-suela', nombre: '', color: 'Suela', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-2552', talles: [37, 38, 39], agotados: [], foto: '42-2552-suela.jpg' },
     { id: '42-3215-castano', nombre: 'Suni', color: 'Castaño', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3215', talles: [37, 39], agotados: [], foto: '42-3215-castano.jpg' },
     { id: '52-1587-negro', nombre: 'Samy', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1587', talles: [40, 41], agotados: [], foto: '52-1587-negro.jpg' },
     { id: '52-1565-vison', nombre: 'Sansi', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1565', talles: [36, 41], agotados: [37, 39], foto: '52-1565-vison.jpg' },
-    { id: '52-1599-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1599', talles: [41], agotados: [], foto: '' },
-    { id: '42-1376-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1376', talles: [40], agotados: [], foto: '' },
-    { id: '52-1635-capuccino', nombre: 'Pili', color: 'Capuccino', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1635', talles: [38], agotados: [], foto: '' },
-    { id: '52-1387-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1387', talles: [39], agotados: [], foto: '' },
+    { id: '52-1599-vison', nombre: '', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1599', talles: [41], agotados: [], foto: '52-1599-vison.jpg', vistas: ['lado'] },
+    { id: '42-1376-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1376', talles: [40], agotados: [], foto: '42-1376-chocolate.jpg', vistas: ['lado', 'angulo'] },
+    { id: '52-1635-capuccino', nombre: 'Pili', color: 'Capuccino', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1635', talles: [38], agotados: [], foto: '52-1635-capuccino.jpg', vistas: ['lado'] },
+    { id: '52-1387-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1387', talles: [39], agotados: [], foto: '52-1387-antilope.jpg', vistas: ['lado', 'angulo'] },
     { id: '52-1598-negro', nombre: 'Celine', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1598', talles: [36, 39], agotados: [38], foto: '52-1598-negro.jpg', vistas: ['par', 'arriba', 'atras'] },
     { id: '52-1565-negro', nombre: 'Sansi', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1565', talles: [38], agotados: [], foto: '52-1565-negro.jpg' },
-    { id: '52-1633-vison', nombre: 'Cesi', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1633', talles: [37, 38], agotados: [], foto: '' },
-    { id: '42-4564-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4564', talles: [38, 40], agotados: [], foto: '' },
-    { id: '52-1962-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1962', talles: [37], agotados: [], foto: '' },
-    { id: '52-4554-suela', nombre: '', color: 'Suela', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-4554', talles: [39], agotados: [], foto: '' },
+    { id: '52-1633-vison', nombre: 'Cesi', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1633', talles: [37, 38], agotados: [], foto: '52-1633-vison.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-4564-antilope', nombre: '', color: 'Antílope', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4564', talles: [38, 40], agotados: [], foto: '42-4564-antilope.jpg', vistas: ['lado'] },
+    { id: '52-1962-chocolate', nombre: '', color: 'Chocolate', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-1962', talles: [37], agotados: [], foto: '52-1962-chocolate.jpg', vistas: ['lado', 'angulo'] },
+    { id: '52-4554-suela', nombre: '', color: 'Suela', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '52-4554', talles: [39], agotados: [], foto: '52-4554-suela.jpg', vistas: ['lado'] },
     { id: '42-1419-acero', nombre: 'Heli', color: 'Acero', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1419', talles: [38, 39], agotados: [], foto: '42-1419-acero.jpg' },
     { id: '42-1419-vison', nombre: 'Heli', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-1419', talles: [38, 39], agotados: [], foto: '42-1419-vison.jpg' },
-    { id: '42-3187-negro', nombre: 'Carlot', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [37, 39, 40], agotados: [], foto: '' },
-    { id: '42-3187-castano', nombre: 'Carlot', color: 'Castaño', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [37, 38, 39, 40, 41], agotados: [], foto: '' },
-    { id: '42-3156-negro', nombre: 'Berna', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3156', talles: [37, 38, 39], agotados: [], foto: '42-3156-negro.jpg' },
-    { id: '42-3187-ceniza', nombre: 'Carlot', color: 'Ceniza', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [38], agotados: [], foto: '' },
-    { id: '42-4035-vison', nombre: 'Mae', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4035', talles: [38, 39, 40, 41], agotados: [], foto: '' },
-    { id: '42-4017-bordo', nombre: '', color: 'Bordó', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4017', talles: [36], agotados: [], foto: '' },
+    { id: '42-3187-negro', nombre: 'Carlot', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [37, 39, 40], agotados: [], foto: '42-3187-negro.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-3187-castano', nombre: 'Carlot', color: 'Castaño', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [37, 38, 39, 40, 41], agotados: [], foto: '42-3187-castano.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-3156-negro', nombre: 'Berna', color: 'Negro', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3156', talles: [37, 38, 39], agotados: [], foto: '42-3156-negro.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-3187-ceniza', nombre: 'Carlot', color: 'Ceniza', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-3187', talles: [38], agotados: [], foto: '42-3187-ceniza.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-4035-vison', nombre: 'Mae', color: 'Vison', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4035', talles: [38, 39, 40, 41], agotados: [], foto: '42-4035-vison.jpg', vistas: ['lado', 'angulo'] },
+    { id: '42-4017-bordo', nombre: '', color: 'Bordó', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '42-4017', talles: [36], agotados: [], foto: '42-4017-bordo.jpg', vistas: ['lado', 'angulo'] },
     { id: '39-1338-acero', nombre: 'Nils', color: 'Acero', tipo: 'Bota', categoria: 'Botas', genero: 'Mujer', marca: 'Cavatini', codigo: '39-1338', talles: [36, 37, 39, 40], agotados: [38], foto: '39-1338-acero.jpg', vistas: ['par', 'arriba', 'atras'] },
     { id: '39-2502-latte', nombre: 'Ume', color: 'Latte', tipo: 'Zapatilla', categoria: 'Zapatillas', genero: 'Mujer', marca: 'Cavatini', codigo: '39-2502', talles: [36, 37, 40], agotados: [38], foto: '39-2502-latte.jpg', vistas: ['par', 'arriba', 'atras'] },
     { id: '39-2511-latte', nombre: 'Brily', color: 'Latte', tipo: 'Zapatilla', categoria: 'Zapatillas', genero: 'Mujer', marca: 'Cavatini', codigo: '39-2511', talles: [36, 37, 40], agotados: [], foto: '39-2511-latte.jpg', vistas: ['lado'] },
@@ -1684,9 +1686,9 @@ function crearCompra(articulo) {
         lista.append(item);
     });
 
-    const pedir = crear('button', 'btn btn-primary product-order', 'Pedir');
+    const pedir = crear('button', 'btn btn-primary product-order', 'Agregar al carrito');
     pedir.type = 'button';
-    pedir.setAttribute('aria-label', `Pedir ${nombre}`);
+    pedir.setAttribute('aria-label', `Agregar al carrito: ${nombre}`);
     pedir.addEventListener('click', () => {
         if (articulo.talles.includes(elegido)) {
             agregarAlPedido(articulo, elegido);
@@ -1930,7 +1932,7 @@ function mostrarPedido() {
     const cantidad = document.getElementById('pedido-cantidad');
     cantidad.textContent = pedido.length;
     cantidad.hidden = vacio;
-    botonPedido.setAttribute('aria-label', vacio ? 'Tu pedido, vacío' : `Tu pedido, ${pedido.length} ${pedido.length === 1 ? 'par' : 'pares'}`);
+    botonPedido.setAttribute('aria-label', vacio ? 'Tu carrito, vacío' : `Tu carrito, ${pedido.length} ${pedido.length === 1 ? 'par' : 'pares'}`);
 }
 
 function abrirPedido() {
@@ -1945,7 +1947,7 @@ function itemAnalitica(id, talle) {
     return { item_id: id, item_name: nombrar(articulo), item_brand: articulo.marca, item_variant: `Talle ${talle}`, quantity: 1 };
 }
 
-// La llama el botón "Pedir" de cada tarjeta.
+// La llama el botón "Agregar al carrito" de cada tarjeta.
 function agregarAlPedido(articulo, talle) {
     pedido.push({ id: articulo.id, talle });
     medir('add_to_cart', { items: [itemAnalitica(articulo.id, talle)] });
